@@ -1,6 +1,9 @@
+> 🖥️ **简约窗口版**：下载 Releases 的 `hackintosh-helper-windows.exe` 双击打开简约窗口——填入或自动检测 CPU/显卡/网卡，点「开始检测」看结论、驱动清单与配置建议，可下载报告与官方恢复镜像，10 大语言。带参数运行仍是原命令行，`--tk` 为旧窗口。
+
+![窗口](screenshots/window-check.png)
+
 # hackintosh-helper · 中文一键黑苹果适配助手
 
-> 🖥️ **图形窗口版**：下载 Releases 的 `hackintosh-helper-windows.exe` 后**双击即打开窗口**，填好点按钮就能用，无需命令行；带参数运行仍是原命令行。源码双击 `start-windows.bat` / `start-mac.command` 也打开窗口。
 
 **语言 / Languages:** [中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 

@@ -26,9 +26,32 @@ def _attach_console():
 
 def main():
     args = sys.argv[1:]
-    if not args or args == ["--gui"]:
+    if args == ["--self-test"]:
+        from hackintosh_helper.webui import self_test
+        return self_test()
+    if args == ["--tk"]:
         from hackintosh_helper.gui import main as gui_main
         return gui_main()
+    if not args or args == ["--gui"]:
+        # Clean minimal window (web UI in an app-mode window); no crash:
+        # windowed exes may have stdout/stderr = None.
+        for name in ("stdout", "stderr", "stdin"):
+            if getattr(sys, name) is None:
+                setattr(sys, name, open(os.devnull, "w" if name != "stdin" else "r"))
+        try:
+            from hackintosh_helper.webui import main as web_main
+            return web_main()
+        except Exception:
+            import traceback
+            try:
+                log = os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])),
+                                   "hackintosh_helper.log")
+                with open(log, "a", encoding="utf-8") as f:
+                    f.write(traceback.format_exc())
+            except Exception:
+                pass
+            from hackintosh_helper.gui import main as gui_main
+            return gui_main()
     _attach_console()
     from hackintosh_helper.cli import main as cli_main
     return cli_main(args)
