@@ -1,0 +1,13 @@
+[build-system]
+requires=["setuptools>=61"]
+build-backend="setuptools.build_meta"
+[project]
+name="hackintosh-helper"
+version="0.1.0"
+description="中文一键黑苹果适配：硬件检测→兼容判断→OpenCore EFI配置建议"
+requires-python=">=3.10"
+license={text="MIT"}
+[project.scripts]
+hackintosh-helper="hackintosh_helper.cli:main"
+[tool.setuptools.packages.find]
+where=["src"]

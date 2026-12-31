@@ -1,0 +1,22 @@
+{
+  "cpu": "Intel Core i5-10400",
+  "gpu": "AMD Radeon RX 580",
+  "wifi": "Intel AX200",
+  "overall": [
+    "fixable",
+    "能装，但有几处要打补丁/注意"
+  ],
+  "smbios": "iMac20,1",
+  "kexts": [
+    "Lilu",
+    "VirtualSMC",
+    "WhateverGreen",
+    "AppleALC",
+    "NVMeFix",
+    "USBToolBox",
+    "UTBMap(需自制USB映射)",
+    "AirportItlwm",
+    "IntelBluetoothFirmware",
+    "BlueToolFixup"
+  ]
+}
