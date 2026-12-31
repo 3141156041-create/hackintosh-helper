@@ -2,6 +2,13 @@
 
 **语言 / Languages:** [中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
+## 📥 下载直接使用 / Download & run
+
+- **免安装版**：到本仓库 **Releases** 下载 `hackintosh-helper-windows.exe`（Windows）/ `hackintosh-helper-macos` / `hackintosh-helper-linux`，双击即用，无需 Python。
+- **源码一键启动**（需 Python 3.10+）：Windows 双击 `start-windows.bat`，macOS 双击 `start-mac.command`，Linux 运行 `./start-linux.sh`。
+- 打包与发布说明见 [PACKAGING.md](PACKAGING.md)。
+
+
 输入/检测你的硬件，一分钟告诉你：**能不能装、装哪个版本最省心、EFI该怎么配、安装包从哪下**。
 
 > ⚠️ 黑苹果非苹果官方支持，不保证一次成功。先备份数据。macOS使用请遵守Apple软件许可。本工具**不打包、不分发macOS镜像**，下载走Apple官方恢复服务器。
