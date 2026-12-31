@@ -1,5 +1,7 @@
 # hackintosh-helper · 원스텝 Hackintosh 호환성 도우미
 
+> 🖥️ **图形窗口版**：下载 Releases 的 `hackintosh-helper-windows.exe` 后**双击即打开窗口**，填好点按钮就能用，无需命令行；带参数运行仍是原命令行。源码双击 `start-windows.bat` / `start-mac.command` 也打开窗口。
+
 **语言 / Languages:** [中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
 하드웨어를 입력하거나 자동 감지해 macOS 설치 가능 여부, 가장 적합한 버전, EFI 설정 방법, 설치 프로그램 다운로드 위치를 1분 만에 알려줍니다.
