@@ -64,3 +64,10 @@ hackintosh-helper --lang ja --cpu "..." --gpu "..."           # 日本語レポ�
 Dortania OpenCore Install Guide、OpCore-Simplify、Hackbook 的公开兼容性结论（保守取舍，社区实验驱动不计入推荐）。
 
 MIT License
+
+## Copyright & License
+
+Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create). Licensed under the MIT License (see
+`LICENSE`); copyright notice and watermark (`MUSE-WM-16c65321-7ab0fb80`) must be retained.
+Name/icon are not licensed under MIT. See `NOTICE.md`; verify integrity
+with `python pack_entry.py --verify-integrity`.

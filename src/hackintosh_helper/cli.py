@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-16c65321-7ab0fb80
 """向导CLI: 检测→判断→生成EFI配置建议 (10 languages, zh-CN default)."""
 import argparse, json, plistlib, platform, re, sys
 from pathlib import Path

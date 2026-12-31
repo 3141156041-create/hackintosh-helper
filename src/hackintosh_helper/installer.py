@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-16c65321-7ab0fb80
 """最适配macOS版本推荐 + Apple官方恢复镜像下载/启动U盘制作。
 
 合规边界: 本工具不打包、不分发macOS镜像; 下载走Apple官方恢复服务器

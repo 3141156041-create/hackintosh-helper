@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-16c65321-7ab0fb80
 """Internationalisation: 10 languages, zh-CN default (historical behaviour).
 
 UI strings live in ``STRINGS`` keyed by a stable key; each row is a tuple in

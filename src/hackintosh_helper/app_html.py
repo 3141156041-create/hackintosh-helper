@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-16c65321-7ab0fb80
 """Clean minimal window page for the compatibility helper.
 
 White, quiet, lots of whitespace: light sidebar, hairline separators,
