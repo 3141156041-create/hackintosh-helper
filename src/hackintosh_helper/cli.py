@@ -91,8 +91,13 @@ def main(argv=None):
     p.add_argument("--download", action="store_true", help=t("help_download", lang))
     p.add_argument("--usb", action="store_true", help=t("help_usb", lang))
     p.add_argument("--yes", action="store_true", help=t("help_yes", lang))
+    p.add_argument("--detect", action="store_true",
+                   help="detect this computer and print JSON, then exit")
     a = p.parse_args(argv)
     lang = normalize_lang(a.lang, default=None) or detect_lang()
+    if a.detect:
+        print(json.dumps(detect(), ensure_ascii=False, indent=2))
+        return 0
     hw = detect() if not (a.cpu or a.gpu) else {"cpu": "", "gpu": "", "wifi": ""}
     cpu, gpu, wifi = a.cpu or hw["cpu"], a.gpu or hw["gpu"], a.wifi or hw["wifi"]
     if not cpu and not gpu:
@@ -100,7 +105,7 @@ def main(argv=None):
         cpu = input(t("prompt_cpu", lang)).strip()
         gpu = input(t("prompt_gpu", lang)).strip()
         wifi = input(t("prompt_wifi", lang)).strip()
-    result = suggest(cpu, gpu, wifi, a.laptop)
+    result = suggest(cpu, gpu, wifi, a.laptop or bool(hw.get('laptop')))
     result["macos"] = recommend_macos(cpu, gpu, wifi)
     report = render({"cpu": cpu, "gpu": gpu, "wifi": wifi}, result, lang)
     out = Path(a.out)

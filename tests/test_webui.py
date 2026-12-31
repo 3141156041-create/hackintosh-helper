@@ -48,6 +48,36 @@ class TestApi(unittest.TestCase):
                                    "NVIDIA GeForce RTX 4070", "", False, "en")
         self.assertEqual(data["overall_level"], "blocked")
 
+    def test_page_auto_detects_on_load(self):
+        html = webui.render_html()
+        for token in ("doDetect", "/api/detect", "/api/efi", "/api/drives",
+                      "wiz_steps", "detectState"):
+            self.assertIn(token, html)
+
+    def test_detect_and_efi_endpoints(self):
+        srv = webui.make_server()
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            base = f"http://127.0.0.1:{srv.server_address[1]}"
+            with urllib.request.urlopen(base + "/api/detect", timeout=30) as r:
+                d = json.loads(r.read().decode("utf-8"))
+            self.assertIn("detected", d)
+            self.assertIn("laptop", d)
+            with urllib.request.urlopen(base + "/api/drives", timeout=30) as r:
+                self.assertIn("drives", json.loads(r.read().decode("utf-8")))
+            req = urllib.request.Request(
+                base + "/api/efi",
+                data=json.dumps({"cpu": "Intel Core i7-10700K",
+                                 "gpu": "AMD Radeon RX 6600",
+                                 "wifi": "Intel AX200"}).encode(),
+                headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                efi = json.loads(r.read().decode("utf-8"))
+            self.assertIn("<plist", efi["config"])
+            self.assertTrue(efi["kexts"])
+        finally:
+            srv.shutdown(); srv.server_close()
+
     def test_server_roundtrip(self):
         srv = webui.make_server()
         threading.Thread(target=srv.serve_forever, daemon=True).start()

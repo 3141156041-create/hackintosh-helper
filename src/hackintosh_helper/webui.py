@@ -10,6 +10,7 @@ server; when the window closes the pings stop and this process exits.
 """
 import json
 import os
+import plistlib
 import platform
 import shutil
 import subprocess
@@ -23,8 +24,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from .app_html import HTML, UI
-from .cli import render as render_report
-from .detect import detect
+from .cli import config_skeleton, render as render_report
+from .detect import detect, list_removable_drives
 from .i18n import DEFAULT_LANG, detect_lang, normalize_lang, td
 from .installer import download_recovery, recommend_macos, usb_plan
 from .rules import suggest
@@ -104,6 +105,8 @@ def make_server(port=0, lang=DEFAULT_LANG):
                 return self._send(html, "text/html; charset=utf-8")
             if self.path == "/api/detect":
                 return self._send(detect())
+            if self.path == "/api/drives":
+                return self._send({"drives": list_removable_drives()})
             return self._send({"error": "not found"}, status=404)
 
         def do_POST(self):
@@ -118,6 +121,17 @@ def make_server(port=0, lang=DEFAULT_LANG):
                     return self._send(check_payload(
                         data.get("cpu"), data.get("gpu"), data.get("wifi"),
                         data.get("laptop"), data.get("lang", DEFAULT_LANG)))
+                if self.path == "/api/efi":
+                    cpu = str(data.get("cpu") or "")[:200]
+                    gpu = str(data.get("gpu") or "")[:200]
+                    wifi = str(data.get("wifi") or "")[:200]
+                    lang = normalize_lang(data.get("lang", DEFAULT_LANG))
+                    result = suggest(cpu, gpu, wifi, bool(data.get("laptop")))
+                    return self._send({
+                        "config": plistlib.dumps(
+                            config_skeleton(result, lang)).decode("utf-8"),
+                        "smbios": result["smbios"],
+                        "kexts": result["kexts"], "acpi": result["acpi"]})
                 if self.path == "/api/download":
                     smbios = str(data.get("smbios") or "iMac20,1")[:40]
                     out = Path.home() / "hackintosh-recovery"
@@ -214,7 +228,8 @@ def main(argv=None):
 def self_test():
     """Headless smoke test: page renders, check API answers; no GUI."""
     html = render_html()
-    for token in ("nav_check", "doCheck", "/api/check", "/api/download",
+    for token in ("nav_check", "doCheck", "doDetect", "/api/check",
+                  "/api/detect", "/api/efi", "/api/drives", "/api/download",
                   "prefers-color-scheme", "LEVEL_COLOR"):
         assert token in html, token
     srv = make_server()

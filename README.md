@@ -1,6 +1,8 @@
-> 🖥️ **简约窗口版**：下载 Releases 的 `hackintosh-helper-windows.exe` 双击打开简约窗口——填入或自动检测 CPU/显卡/网卡，点「开始检测」看结论、驱动清单与配置建议，可下载报告与官方恢复镜像，10 大语言。带参数运行仍是原命令行，`--tk` 为旧窗口。
+> 🖥️ **简约窗口版**：下载 Releases 的 `hackintosh-helper-windows.exe` 双击打开简约窗口——打开即自动检测这台电脑（CPU/显卡/网卡/内存/主板/笔记本）并给出结论；「安装向导」一键准备：检测→下载官方恢复镜像→生成 EFI 配置（config.plist）→启动 U 盘计划→BIOS 与安装清单，10 大语言。带参数运行仍是原命令行，`--tk` 为旧窗口。
 
-![窗口](screenshots/window-check.png)
+![自动检测](screenshots/window-autodetect.png)
+
+![安装向导](screenshots/window-wizard.png)
 
 # hackintosh-helper · 中文一键黑苹果适配助手
 

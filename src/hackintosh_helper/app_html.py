@@ -148,7 +148,89 @@ _ROWS = {
            "إلغاء", "تنزيل", "جارٍ التنزيل…", "تم", "فشل — تحقق من الشبكة",
            "أدخل CPU وGPU أو اكشف تلقائيًا"],
 }
-UI = {lang: dict(zip(_KEYS, row)) for lang, row in _ROWS.items()}
+_EXTRA_KEYS = ["detecting", "detected_ok", "detect_failed", "ram",
+               "motherboard", "ethernet", "audio", "wiz_sub", "wiz_steps",
+               "wiz_efi", "wiz_drives", "wiz_no_drive", "wiz_need_check",
+               "wiz_safety"]
+_EXTRA = {
+    "zh-CN": ["正在自动检测这台电脑…", "已自动检测到这台电脑",
+              "自动检测没读到硬件，请手动填写（或以管理员身份运行再试）",
+              "内存", "主板", "有线网卡", "声卡",
+              "一键准备、一步步引导：检测 → 下载恢复镜像 → 生成 EFI 配置 → 启动 U 盘 → BIOS 与安装。真正安装需重启后手动完成，本向导不自动格式化任何磁盘。",
+              "1 检测这台电脑|自动读取 CPU/显卡/网卡/内存并判断能不能装;2 下载官方恢复镜像|从官方服务器下载约 600MB 恢复镜像到本机;3 生成 EFI 配置|按你的硬件生成 config.plist 与驱动清单;4 准备启动 U 盘|插入 16GB+ U 盘，查看制作计划（会清空 U 盘，务必选对）;5 BIOS 设置与安装|按清单设置 BIOS，U 盘启动进入安装界面",
+              "生成并下载 EFI 配置", "查看 U 盘", "没检测到可移动 U 盘，先插入再点查看",
+              "先完成第 1 步检测", "制作 U 盘会清空目标盘：选对盘、提前备份。"],
+    "en": ["Detecting this computer…", "This computer detected automatically",
+           "Auto-detect found no hardware — enter it manually (or run as admin)",
+           "RAM", "Motherboard", "Ethernet", "Audio",
+           "One-click prep, step by step: detect → recovery image → EFI config → USB installer → BIOS & install. The install itself needs a reboot; this wizard never formats a disk automatically.",
+           "1 Detect this computer|Reads CPU/GPU/Wi-Fi/RAM and checks fit;2 Download official recovery|~600MB from the official server;3 Generate EFI config|config.plist + kext list for your hardware;4 Prepare USB installer|Insert a 16GB+ USB and see the plan (it will be erased);5 BIOS & install|Set BIOS from the checklist, boot from USB",
+           "Generate & download EFI config", "Find USB drives",
+           "No removable USB found — insert one and retry",
+           "Finish step 1 first", "Making the USB erases it: pick the right drive, back up first."],
+    "ja": ["このPCを自動検出中…", "このPCを自動検出しました",
+           "自動検出できませんでした。手動入力してください（管理者実行も可）",
+           "メモリ", "マザーボード", "有線LAN", "オーディオ",
+           "ワンクリック準備：検出→リカバリ→EFI設定→USB→BIOSとインストール。再起動後の手動作業が必要です。ディスクは自動消去しません。",
+           "1 このPCを検出|CPU/GPU/Wi-Fi/メモリを読み判定;2 公式リカバリDL|公式サーバーから約600MB;3 EFI設定生成|config.plistとKext一覧;4 USB準備|16GB以上のUSBを挿入（消去されます）;5 BIOSとインストール|チェックリスト通り設定しUSB起動",
+           "EFI設定を生成してDL", "USBを探す", "USBが見つかりません。挿入して再試行",
+           "先にステップ1を完了", "USB作成で消去されます。正しいドライブを選びバックアップを。"],
+    "ko": ["이 컴퓨터 자동 감지 중…", "이 컴퓨터를 자동 감지했습니다",
+           "자동 감지 실패 — 직접 입력하세요(관리자 실행도 가능)",
+           "메모리", "메인보드", "유선 랜", "오디오",
+           "원클릭 준비: 감지 → 복구 이미지 → EFI 설정 → USB → BIOS/설치. 실제 설치는 재부팅 후 수동이며 디스크를 자동 포맷하지 않습니다.",
+           "1 이 컴퓨터 감지|CPU/GPU/Wi-Fi/메모리 읽고 판정;2 공식 복구 다운로드|공식 서버에서 약 600MB;3 EFI 설정 생성|config.plist와 Kext 목록;4 USB 준비|16GB+ USB 삽입(지워집니다);5 BIOS와 설치|체크리스트대로 설정 후 USB 부팅",
+           "EFI 설정 생성/다운로드", "USB 찾기", "USB가 없습니다. 삽입 후 다시 시도",
+           "먼저 1단계를 완료하세요", "USB 제작 시 지워집니다. 올바른 드라이브 선택, 백업 필수."],
+    "es": ["Detectando este equipo…", "Equipo detectado automáticamente",
+           "La detección no encontró hardware: escríbelo a mano (o ejecuta como admin)",
+           "RAM", "Placa base", "Ethernet", "Audio",
+           "Preparación en un clic: detectar → recuperación → EFI → USB → BIOS e instalación. La instalación requiere reiniciar; nunca formatea un disco automáticamente.",
+           "1 Detectar este equipo|Lee CPU/GPU/Wi-Fi/RAM y comprueba;2 Descargar recuperación oficial|~600MB del servidor oficial;3 Generar EFI|config.plist y lista de kexts;4 Preparar USB|Inserta un USB de 16GB+ (se borrará);5 BIOS e instalación|Ajusta BIOS y arranca desde USB",
+           "Generar y descargar EFI", "Buscar USB", "Sin USB extraíble: inserta uno y reintenta",
+           "Completa primero el paso 1", "Crear el USB lo borra: elige bien y haz copia."],
+    "fr": ["Détection de cet ordinateur…", "Ordinateur détecté automatiquement",
+           "Détection sans résultat : saisissez à la main (ou en admin)",
+           "RAM", "Carte mère", "Ethernet", "Audio",
+           "Préparation en un clic : détecter → récupération → EFI → USB → BIOS et installation. L'installation exige un redémarrage ; aucun disque n'est formaté automatiquement.",
+           "1 Détecter cet ordinateur|Lit CPU/GPU/Wi-Fi/RAM et vérifie;2 Télécharger la récupération|~600 Mo du serveur officiel;3 Générer l'EFI|config.plist et liste de kexts;4 Préparer l'USB|Clé 16 Go+ (elle sera effacée);5 BIOS et installation|Réglez le BIOS, démarrez sur USB",
+           "Générer et télécharger l'EFI", "Chercher les clés USB",
+           "Aucune clé USB : insérez-en une et réessayez",
+           "Terminez d'abord l'étape 1", "La clé sera effacée : choisissez bien, sauvegardez."],
+    "de": ["Erkenne diesen Rechner…", "Rechner automatisch erkannt",
+           "Automatische Erkennung leer — manuell eingeben (oder als Admin starten)",
+           "RAM", "Mainboard", "Ethernet", "Audio",
+           "Ein-Klick-Vorbereitung: erkennen → Recovery → EFI → USB → BIOS & Installation. Installation braucht Neustart; es wird nie automatisch formatiert.",
+           "1 Rechner erkennen|CPU/GPU/WLAN/RAM lesen und prüfen;2 Offizielles Recovery laden|~600 MB vom offiziellen Server;3 EFI erzeugen|config.plist und Kext-Liste;4 USB vorbereiten|16GB+ USB einstecken (wird gelöscht);5 BIOS & Installation|BIOS nach Liste, von USB starten",
+           "EFI erzeugen & laden", "USB-Laufwerke suchen",
+           "Kein USB gefunden — einstecken und erneut versuchen",
+           "Zuerst Schritt 1 abschließen", "USB wird gelöscht: richtig wählen, vorher sichern."],
+    "pt": ["Detectando este computador…", "Computador detectado automaticamente",
+           "Detecção vazia: digite manualmente (ou execute como admin)",
+           "RAM", "Placa-mãe", "Ethernet", "Áudio",
+           "Preparo em um clique: detectar → recuperação → EFI → USB → BIOS e instalação. A instalação exige reiniciar; nunca formata disco automaticamente.",
+           "1 Detectar este computador|Lê CPU/GPU/Wi-Fi/RAM e verifica;2 Baixar recuperação oficial|~600MB do servidor oficial;3 Gerar EFI|config.plist e lista de kexts;4 Preparar USB|Insira USB de 16GB+ (será apagado);5 BIOS e instalação|Ajuste o BIOS e inicie pelo USB",
+           "Gerar e baixar EFI", "Procurar USB", "Nenhum USB: insira um e tente de novo",
+           "Conclua o passo 1 primeiro", "Criar o USB apaga tudo: escolha certo e faça backup."],
+    "ru": ["Определяю этот компьютер…", "Компьютер определён автоматически",
+           "Автоопределение пусто — введите вручную (или запустите от админа)",
+           "Память", "Материнская плата", "Ethernet", "Аудио",
+           "Подготовка в один клик: определение → восстановление → EFI → USB → BIOS и установка. Установка требует перезагрузки; диски автоматически не форматируются.",
+           "1 Определить компьютер|Читает CPU/GPU/Wi-Fi/RAM и проверяет;2 Скачать восстановление|~600 МБ с официального сервера;3 Создать EFI|config.plist и список kexts;4 Подготовить USB|Вставьте USB 16ГБ+ (будет стёрт);5 BIOS и установка|Настройте BIOS, грузитесь с USB",
+           "Создать и скачать EFI", "Найти USB", "USB не найден: вставьте и повторите",
+           "Сначала завершите шаг 1", "USB будет стёрт: выберите верно и сделайте копию."],
+    "ar": ["جارٍ كشف هذا الحاسوب…", "تم كشف الحاسوب تلقائيًا",
+           "الكشف التلقائي فارغ — أدخل يدويًا (أو شغّل كمسؤول)",
+           "الذاكرة", "اللوحة الأم", "إيثرنت", "الصوت",
+           "تحضير بنقرة واحدة: كشف ← استرداد ← EFI ← USB ← BIOS والتثبيت. التثبيت يحتاج إعادة تشغيل؛ لا يُهيَّأ أي قرص تلقائيًا.",
+           "1 كشف الحاسوب|يقرأ CPU/GPU/Wi-Fi/RAM ويتحقق;2 تنزيل الاسترداد الرسمي|نحو 600 ميغابايت من الخادم الرسمي;3 إنشاء EFI|config.plist وقائمة kexts;4 تحضير USB|أدخل USB بسعة 16GB+ (سيُمسح);5 BIOS والتثبيت|اضبط BIOS وأقلع من USB",
+           "إنشاء EFI وتنزيله", "البحث عن USB", "لا يوجد USB: أدخله وحاول مجددًا",
+           "أكمل الخطوة 1 أولًا", "سيُمسح USB: اختر الصحيح وانسخ احتياطيًا."],
+}
+assert all(len(row) == len(_EXTRA_KEYS) for row in _EXTRA.values())
+UI = {lang: {**dict(zip(_KEYS, row)),
+             **dict(zip(_EXTRA_KEYS, _EXTRA[lang]))}
+      for lang, row in _ROWS.items()}
 assert all(len(row) == len(_KEYS) for row in _ROWS.values())
 
 HTML = r"""<!DOCTYPE html>
@@ -224,6 +306,20 @@ font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .info dt{font-size:11px;color:var(--sub);text-transform:uppercase;letter-spacing:.04em}
 .info dd{font-size:14px;font-weight:600;margin-top:3px;word-break:break-all}
 .note{color:var(--sub);font-size:13px;padding:26px 2px;text-align:center}
+.status{margin-top:18px;font-size:13px;color:var(--sub);display:flex;gap:8px;align-items:center}
+.status .dot{width:8px;height:8px;border-radius:50%;background:#c7c7cc;flex:0 0 8px}
+.status.ok{color:var(--green)} .status.ok .dot{background:#30d158}
+.status.bad{color:var(--red)} .status.bad .dot{background:#ff453a}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--pill);border-radius:999px;padding:5px 13px;font-size:12px;color:var(--sub)}
+.chip b{color:var(--text);font-weight:600}
+.step{display:flex;gap:16px;padding:20px 2px;border-bottom:1px solid var(--line)}
+.step .num{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--pill);
+display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.step.done .num{background:#30d158;color:#fff}
+.step h3{font-size:16px;font-weight:600}
+.step p{font-size:13px;color:var(--sub);line-height:1.6;margin-top:3px;max-width:620px}
+.step .actions{margin-top:12px}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.32);display:none;align-items:center;
 justify-content:center;z-index:20}
 #modal.show{display:flex}
@@ -264,6 +360,7 @@ const LEVEL_COLOR = {good:"#22c55e",fixable:"#f59e0b",blocked:"#ef4444",unknown:
 let lang = localStorage.getItem("hh-lang") || "__DEFAULT_LANG__";
 if (!UI[lang]) lang = "zh-CN";
 let view = "check", result = null, hw = {cpu:"",gpu:"",wifi:"",laptop:false}, busy = "";
+let detectState = "", extra = {}, drives = null, wizDone = {};
 const $ = s => document.querySelector(s);
 const ui = () => UI[lang];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
@@ -297,9 +394,29 @@ function renderSide(){
 function render(){
   const u = ui(), main = $("#main");
   if (view === "guide"){
+    const steps = u.wiz_steps.split(";").map(x=>x.split("|"));
+    const btns = [
+      `<button class="get big" id="wiz1" ${busy?"disabled":""}>${esc(u.detect)}</button>`,
+      `<button class="get big" id="wiz2" ${busy?"disabled":""}>${esc(u.download)}</button>`,
+      `<button class="get big" id="wiz3" ${busy?"disabled":""}>${esc(u.wiz_efi)}</button>`,
+      `<button class="ghost" id="wiz4" ${busy?"disabled":""}>${esc(u.wiz_drives)}</button>`,
+      ""];
     main.innerHTML = `<div class="page"><h1>${esc(u.guide_title)}</h1>
-      <p class="lede">${esc(u.guide_body)}</p>
+      <p class="lede">${esc(u.wiz_sub)}</p>
+      ${steps.map((st,i)=>`<div class="step ${wizDone[i]?"done":""}">
+        <div class="num">${wizDone[i]?"✓":i+1}</div>
+        <div><h3>${esc(st[0].replace(/^\d+\s*/,""))}</h3><p>${esc(st[1]||"")}</p>
+        ${i===3&&drives!==null?`<p>${drives.length?drives.map(d=>
+          `<span class="chip"><b>${esc(d.name)}</b> ${esc(d.size_gb)}GB ${esc(d.label||"")}</span>`).join(" ")
+          :esc(u.wiz_no_drive)}</p><p>${esc(u.wiz_safety)}</p>`:""}
+        ${i===4&&result?`<p>${result.bios.map(b=>"· "+esc(b)).join("<br>")}</p>`:""}
+        <div class="actions">${btns[i]}</div></div></div>`).join("")}
       ${result ? usbSection() : ""}</div>`;
+    const w1=$("#wiz1"); if(w1) w1.onclick=async()=>{ await doDetect(); if(result) wizDone[0]=1; render(); };
+    const w2=$("#wiz2"); if(w2) w2.onclick=()=>{ if(!result){toast(u.wiz_need_check);return;}
+      confirmDownload(()=>{ wizDone[1]=1; render(); }); };
+    const w3=$("#wiz3"); if(w3) w3.onclick=downloadEfi;
+    const w4=$("#wiz4"); if(w4) w4.onclick=listDrives;
     return;
   }
   main.innerHTML = `<div class="page">
@@ -314,6 +431,10 @@ function render(){
       <label class="check"><input type="checkbox" id="laptop" ${hw.laptop?"checked":""}>
         ${esc(u.laptop)}</label>
     </div>
+    ${detectState?`<div class="status ${detectState==="ok"?"ok":detectState==="bad"?"bad":""}">
+      <span class="dot"></span>${esc(detectState==="busy"?u.detecting:
+        detectState==="ok"?u.detected_ok:u.detect_failed)}</div>`:""}
+    ${extraChips()}
     <div class="actions">
       <button class="get big" id="check" ${busy?"disabled":""}>
         ${esc(busy==="check"?u.checking:u.check)}</button>
@@ -325,14 +446,54 @@ function render(){
   const sync = ()=>{ hw = {cpu:$("#cpu").value, gpu:$("#gpu").value,
     wifi:$("#wifi").value, laptop:$("#laptop").checked}; };
   ["cpu","gpu","wifi","laptop"].forEach(id=>$("#"+id).onchange=sync);
-  $("#detect").onclick = async ()=>{ sync(); busy="detect"; render();
-    try{ const d = await api("/api/detect");
-      hw.cpu = d.cpu||hw.cpu; hw.gpu = d.gpu||hw.gpu; hw.wifi = d.wifi||hw.wifi;
-    }catch(e){ toast(String(e.message||e)); }
-    busy=""; render(); };
+  $("#detect").onclick = ()=>{ sync(); doDetect(); };
   $("#check").onclick = ()=>{ sync(); doCheck(); };
   const rp = $("#report"); if (rp) rp.onclick = downloadReport;
   const dl = $("#download"); if (dl) dl.onclick = confirmDownload;
+}
+function extraChips(){
+  const u = ui(), items = [];
+  if (extra.model) items.push(["", extra.model]);
+  if (extra.ram_gb) items.push([u.ram, extra.ram_gb+" GB"]);
+  if (extra.motherboard) items.push([u.motherboard, extra.motherboard]);
+  if (extra.ethernet) items.push([u.ethernet, extra.ethernet]);
+  if (extra.audio) items.push([u.audio, extra.audio]);
+  return items.length ? `<div class="chips">${items.map(([k,v])=>
+    `<span class="chip">${k?esc(k)+" ":""}<b>${esc(v)}</b></span>`).join("")}</div>` : "";
+}
+async function doDetect(){
+  busy="detect"; detectState="busy"; render();
+  try{
+    const d = await api("/api/detect");
+    extra = d;
+    if (d.cpu) hw.cpu = d.cpu;
+    if (d.gpu) hw.gpu = d.gpu;
+    if (d.wifi) hw.wifi = d.wifi;
+    if (typeof d.laptop === "boolean") hw.laptop = d.laptop;
+    detectState = d.detected ? "ok" : "bad";
+    busy=""; render();
+    if (d.detected) await doCheck();
+  }catch(e){ detectState="bad"; busy=""; render(); toast(ui().detect_failed); }
+}
+async function downloadEfi(){
+  const u = ui();
+  if (!result){ toast(u.wiz_need_check); return; }
+  busy="efi"; render();
+  try{
+    const d = await api("/api/efi", {...hw, lang});
+    const blob = new Blob([d.config], {type:"application/xml"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "config.plist"; a.click();
+    URL.revokeObjectURL(a.href);
+    wizDone[2]=1; toast(u.done);
+  }catch(e){ toast(String(e.message||e)); }
+  busy=""; render();
+}
+async function listDrives(){
+  busy="drives"; render();
+  try{ drives = (await api("/api/drives")).drives || []; }
+  catch(e){ drives = []; toast(String(e.message||e)); }
+  busy=""; render();
 }
 async function doCheck(){
   const u = ui();
@@ -392,18 +553,20 @@ function confirmModal(title, body, onOk){
 $("#mcancel").onclick=()=>$("#modal").classList.remove("show");
 $("#mok").onclick=async()=>{ $("#modal").classList.remove("show");
   if (modalOk) await modalOk(); };
-function confirmDownload(){
+function confirmDownload(onDone){
   const u = ui();
   confirmModal(u.download, u.download_body, async ()=>{
     busy="download"; render();
     try{ const r = await api("/api/download", {smbios:result.smbios});
       toast(r.returncode===0 ? u.done : u.failed);
+      if (r.returncode===0 && onDone) onDone();
     }catch(e){ toast(String(e.message||e)); }
     busy=""; render();
   });
 }
 setInterval(()=>fetch("/__ping").catch(()=>{}), 5000);
 renderSide(); render();
+if (location.hash !== "#demo") doDetect();
 if (location.hash === "#demo"){
   hw = {cpu:"Intel Core i7-10700K", gpu:"AMD Radeon RX 6600",
         wifi:"Intel AX200", laptop:false};
