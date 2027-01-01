@@ -90,6 +90,16 @@ def _compile_module(path):
 
 
 def _hidden_imports(src_dir):
+    """加密载荷用到的外部模块, 供 PyInstaller --hidden-import。
+
+    PyInstaller 分析不到载荷内部的导入, 这里必须列全: 包括
+    ``from tkinter import ttk`` 这类 from-import 的真实子模块
+    (只记 tkinter 会漏 ttk/filedialog/messagebox, 冻结包里
+    Tk 兜底窗口一打开就 ImportError 闪退), 以及
+    import_module("...") 动态导入。
+    """
+    import importlib.util
+
     mods = set()
     for dirpath, _, files in os.walk(src_dir):
         for name in files:
@@ -101,16 +111,32 @@ def _hidden_imports(src_dir):
                 if isinstance(node, ast.Import):
                     for alias in node.names:
                         mods.add(alias.name)
-                elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id=="__import__" and node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value,str):
+                elif isinstance(node, ast.Call) and node.args and \
+                        isinstance(node.args[0], ast.Constant) and \
+                        isinstance(node.args[0].value, str) and (
+                            (isinstance(node.func, ast.Name)
+                             and node.func.id == "__import__")
+                            or (isinstance(node.func, ast.Attribute)
+                                and node.func.attr == "import_module")):
                     mods.add(node.args[0].value)
                 elif isinstance(node, ast.ImportFrom):
                     if node.level == 0 and node.module:
                         mods.add(node.module)
-    # 本包由加密载荷提供；webview 为可选依赖，CI 未装时不能强求
+                        for alias in node.names:
+                            cand = node.module + "." + alias.name
+                            try:
+                                if importlib.util.find_spec(cand) is not None:
+                                    mods.add(cand)
+                            except Exception:
+                                pass
+    if "tkinter" in mods:
+        # 构建机缺 _tkinter 时 find_spec 会失败, 兜底写死 GUI 子模块
+        mods.update({"tkinter.filedialog", "tkinter.messagebox",
+                     "tkinter.ttk"})
+    # 本包由加密载荷提供; webview 为可选依赖, CI 未装时不能强求
     mods = {m for m in mods
              if m.split(".")[0] not in (PACKAGE, "webview", "__future__")}
     return sorted(mods)
-
 
 def build(out_dir):
     src_dir = os.path.join(ROOT, "src", PACKAGE)

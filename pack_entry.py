@@ -43,6 +43,25 @@ def _attach_console():
         pass
 
 
+def _verify_integrity(verify_manifest):
+    """源码目录验 MANIFEST; 冻结包里没有 MANIFEST/源码, 改验载荷签名。
+
+    旧版在 exe 里永远报 MANIFEST.sha256 missing / Integrity FAILED。
+    """
+    root = os.path.dirname(os.path.abspath(__file__))
+    if os.path.isfile(os.path.join(root, "MANIFEST.sha256")):
+        return verify_manifest(root)
+    loader = globals().get("_protected_loader")
+    try:
+        directory = loader._payload_dir() if loader else None
+        if directory:
+            loader._load_verified(directory)
+            return True, []
+    except Exception as exc:
+        return False, ["protected payload: %s" % exc]
+    return False, ["MANIFEST.sha256 missing and no protected payload"]
+
+
 def main():
     args = sys.argv[1:]
     if args and args[0] in ("--about", "--verify-integrity"):
@@ -50,15 +69,14 @@ def main():
         from hackintosh_helper.provenance import about_text, verify_manifest
         print(about_text())
         if args[0] == "--verify-integrity":
-            import os as _os
-            _root = _os.path.dirname(_os.path.abspath(__file__))
-            _ok, _problems = verify_manifest(_root)
+            _ok, _problems = _verify_integrity(verify_manifest)
             print("Integrity:", "OK" if _ok else "FAILED")
             for _p in _problems:
                 print(" -", _p)
             return 0 if _ok else 1
         return 0
     if args == ["--self-test"]:
+        _attach_console()
         from hackintosh_helper.webui import self_test
         return self_test()
     if args == ["--tk"]:
@@ -83,7 +101,15 @@ def main():
             except Exception:
                 pass
             from hackintosh_helper.gui import main as gui_main
-            return gui_main()
+            try:
+                return gui_main()
+            except Exception:
+                try:
+                    with open(log, "a", encoding="utf-8") as f:
+                        f.write(traceback.format_exc())
+                except Exception:
+                    pass
+                return 1
     _attach_console()
     from hackintosh_helper.cli import main as cli_main
     return cli_main(args)

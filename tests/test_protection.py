@@ -21,6 +21,14 @@ class TestProtection(unittest.TestCase):
                 capture_output=True, text=True)
             self.assertEqual(build.returncode, 0, build.stderr)
             self.assertTrue(os.path.isfile(os.path.join(out, "payload.bin")))
+            with open(os.path.join(out, "hidden_imports.txt"),
+                      encoding="utf-8") as f:
+                hidden = f.read().split()
+            # from-import 子模块必须进 hidden imports, 否则冻结包
+            # Tk 兜底窗口 ImportError 闪退 (见 protect_build)
+            for mod in ("tkinter", "tkinter.filedialog",
+                        "tkinter.messagebox", "tkinter.ttk"):
+                self.assertIn(mod, hidden)
             ok = subprocess.run(
                 [sys.executable, os.path.join(ROOT, "tools",
                                               "protect_build.py"),
