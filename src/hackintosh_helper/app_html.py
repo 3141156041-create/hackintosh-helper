@@ -17,7 +17,7 @@ _KEYS = [
     "fill_first",
 ]
 _ROWS = {
-    "zh-CN": ["兼容适配助手", "检测硬件 · 判断能不能装 · 生成配置建议",
+    "zh-CN": ["黑苹果适配助手", "检测硬件 · 判断能不能装 · 生成配置建议",
               "适配检测", "安装向导", "CPU 型号", "显卡型号", "无线网卡",
               "笔记本", "自动检测这台电脑", "开始检测", "检测中…", "结论",
               "适合", "能装需补丁", "过不了关", "未识别", "最适配系统",
@@ -29,7 +29,7 @@ _ROWS = {
               "先检测适配 → 按驱动清单准备 EFI → 下载官方恢复镜像 → 做启动 U 盘 → BIOS 设置后 U 盘启动安装。制作 U 盘会清空目标盘，务必选对盘并提前备份。",
               "取消", "确认下载", "下载中…", "完成", "失败，检查网络后重试",
               "先填 CPU 和显卡，或点自动检测"],
-    "en": ["Compatibility Helper", "Detect hardware · can it run · config advice",
+    "en": ["Hackintosh Helper", "Detect hardware · can it run · config advice",
            "Check", "Install guide", "CPU model", "GPU model", "Wi-Fi card",
            "Laptop", "Detect this computer", "Check now", "Checking…",
            "Verdict", "Good fit", "Works with patches", "Blocked", "Unknown",
@@ -42,7 +42,7 @@ _ROWS = {
            "Check compatibility → prepare EFI from the kext list → download the official recovery image → make a USB installer → set BIOS and boot from USB. Making the USB erases it — pick the right drive and back up first.",
            "Cancel", "Download", "Downloading…", "Done",
            "Failed — check network and retry", "Enter CPU and GPU, or auto-detect"],
-    "ja": ["互換アシスタント", "ハード検出 · 動作判定 · 設定アドバイス",
+    "ja": ["Hackintosh支援", "ハード検出 · 動作判定 · 設定アドバイス",
            "互換チェック", "導入ガイド", "CPU型番", "GPU型番", "Wi-Fiカード",
            "ノートPC", "このPCを自動検出", "チェック開始", "チェック中…", "結論",
            "適合", "パッチで可", "不可", "未識別", "最適macOS", "推奨SMBIOS",
@@ -54,7 +54,7 @@ _ROWS = {
            "互換チェック → Kext一覧でEFI準備 → 公式リカバリDL → USB作成 → BIOS設定してUSB起動。USBは消去されます。バックアップ必須。",
            "キャンセル", "DL開始", "DL中…", "完了", "失敗 — ネットワーク確認",
            "CPUとGPUを入力するか自動検出"],
-    "ko": ["호환 도우미", "하드웨어 감지 · 설치 가능 여부 · 설정 조언",
+    "ko": ["해킨토시 도우미", "하드웨어 감지 · 설치 가능 여부 · 설정 조언",
            "호환 검사", "설치 가이드", "CPU 모델", "GPU 모델", "Wi-Fi 카드",
            "노트북", "이 컴퓨터 자동 감지", "검사 시작", "검사 중…", "결론",
            "적합", "패치 필요", "불가", "미확인", "최적 macOS", "권장 SMBIOS",
@@ -66,7 +66,7 @@ _ROWS = {
            "호환 검사 → Kext 목록으로 EFI 준비 → 공식 복구 다운로드 → USB 제작 → BIOS 설정 후 USB 부팅. USB는 지워집니다. 백업 필수.",
            "취소", "다운로드", "다운로드 중…", "완료", "실패 — 네트워크 확인",
            "CPU와 GPU 입력 또는 자동 감지"],
-    "es": ["Asistente de compatibilidad", "Detecta hardware · ¿funciona? · consejos",
+    "es": ["Asistente Hackintosh", "Detecta hardware · ¿funciona? · consejos",
            "Comprobar", "Guía de instalación", "Modelo CPU", "Modelo GPU",
            "Tarjeta Wi-Fi", "Portátil", "Detectar este equipo", "Comprobar ahora",
            "Comprobando…", "Conclusión", "Compatible", "Con parches", "Bloqueado",
@@ -80,7 +80,7 @@ _ROWS = {
            "Comprueba compatibilidad → prepara EFI con la lista de kexts → descarga la recuperación oficial → crea el USB → ajusta BIOS y arranca desde USB. El USB se borra: elige bien y haz copia.",
            "Cancelar", "Descargar", "Descargando…", "Hecho",
            "Falló — revisa la red", "Escribe CPU y GPU, o detecta"],
-    "fr": ["Assistant compatibilité", "Matériel · faisabilité · conseils config",
+    "fr": ["Assistant Hackintosh", "Matériel · faisabilité · conseils config",
            "Vérifier", "Guide d'installation", "Modèle CPU", "Modèle GPU",
            "Carte Wi-Fi", "Portable", "Détecter cet ordinateur", "Vérifier",
            "Vérification…", "Conclusion", "Compatible", "Avec correctifs",
@@ -95,7 +95,7 @@ _ROWS = {
            "Vérifiez la compatibilité → préparez l'EFI avec les kexts → téléchargez la récupération officielle → créez la clé USB → réglez le BIOS et démarrez sur USB. La clé sera effacée : sauvegardez d'abord.",
            "Annuler", "Télécharger", "Téléchargement…", "Terminé",
            "Échec — vérifiez le réseau", "Saisissez CPU et GPU, ou détectez"],
-    "de": ["Kompatibilitäts-Helfer", "Hardware erkennen · läuft es? · Config-Tipps",
+    "de": ["Hackintosh-Helfer", "Hardware erkennen · läuft es? · Config-Tipps",
            "Prüfen", "Installationsanleitung", "CPU-Modell", "GPU-Modell",
            "WLAN-Karte", "Laptop", "Diesen Rechner erkennen", "Jetzt prüfen",
            "Prüfe…", "Fazit", "Passt gut", "Mit Patches", "Blockiert",
@@ -109,7 +109,7 @@ _ROWS = {
            "Kompatibilität prüfen → EFI nach Kext-Liste vorbereiten → offizielles Recovery laden → USB erstellen → BIOS einstellen und von USB starten. USB wird gelöscht: richtig wählen und sichern.",
            "Abbrechen", "Herunterladen", "Lädt…", "Fertig",
            "Fehlgeschlagen — Netzwerk prüfen", "CPU und GPU eingeben oder erkennen"],
-    "pt": ["Assistente de compatibilidade", "Detecta hardware · funciona? · dicas",
+    "pt": ["Assistente Hackintosh", "Detecta hardware · funciona? · dicas",
            "Verificar", "Guia de instalação", "Modelo CPU", "Modelo GPU",
            "Placa Wi-Fi", "Notebook", "Detectar este computador", "Verificar agora",
            "Verificando…", "Conclusão", "Compatível", "Com patches", "Bloqueado",
@@ -123,7 +123,7 @@ _ROWS = {
            "Verifique a compatibilidade → prepare o EFI pela lista de kexts → baixe a recuperação oficial → crie o USB → ajuste o BIOS e inicie pelo USB. O USB será apagado: escolha certo e faça backup.",
            "Cancelar", "Baixar", "Baixando…", "Pronto",
            "Falhou — verifique a rede", "Digite CPU e GPU, ou detecte"],
-    "ru": ["Помощник совместимости", "Железо · заработает ли · советы по конфигу",
+    "ru": ["Помощник Hackintosh", "Железо · заработает ли · советы по конфигу",
            "Проверка", "Руководство", "Модель CPU", "Модель GPU", "Wi-Fi карта",
            "Ноутбук", "Определить этот компьютер", "Проверить", "Проверка…",
            "Вывод", "Подходит", "С патчами", "Заблокировано", "Неизвестно",
@@ -136,7 +136,7 @@ _ROWS = {
            "Проверьте совместимость → подготовьте EFI по списку kexts → скачайте официальное восстановление → сделайте USB → настройте BIOS и грузитесь с USB. USB будет стёрт: выберите верно и сделайте копию.",
            "Отмена", "Скачать", "Скачивание…", "Готово",
            "Ошибка — проверьте сеть", "Введите CPU и GPU или определите"],
-    "ar": ["مساعد التوافق", "كشف العتاد · هل يعمل · نصائح الإعداد",
+    "ar": ["مساعد هاكنتوش", "كشف العتاد · هل يعمل · نصائح الإعداد",
            "فحص التوافق", "دليل التثبيت", "طراز CPU", "طراز GPU", "بطاقة Wi-Fi",
            "حاسوب محمول", "كشف هذا الحاسوب", "ابدأ الفحص", "جارٍ الفحص…",
            "الخلاصة", "مناسب", "يعمل مع تصحيحات", "محظور", "غير معروف",
@@ -240,7 +240,7 @@ HTML = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Compatibility Helper</title>
+<title>黑苹果适配助手</title>
 <link rel="icon" href="data:image/svg+xml,__ICON_URI__">
 <style>
 :root{--bg:#fff;--side:#f5f5f7;--text:#1d1d1f;--sub:#86868b;--line:#e8e8ed;
@@ -380,7 +380,7 @@ function renderSide(){
   const u = ui();
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  $("#btitle").textContent = u.title; $("#bsub").textContent = u.sub;
+  document.title = u.title; $("#btitle").textContent = u.title; $("#bsub").textContent = u.sub;
   $("#nav").innerHTML = [["check","◎"],["guide","✎"]].map(([k,ic]) =>
     `<button class="nav ${view===k?"on":""}" data-nav="${k}">
      <span>${ic}</span>${esc(u["nav_"+k])}</button>`).join("");

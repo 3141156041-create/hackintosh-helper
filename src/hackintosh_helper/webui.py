@@ -31,7 +31,7 @@ from .i18n import DEFAULT_LANG, detect_lang, normalize_lang, td
 from .installer import download_recovery, recommend_macos, usb_plan
 from .rules import suggest
 
-TITLE = "Compatibility Helper"
+TITLE = "黑苹果适配助手"
 _ICON_SVG = (
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">'
     '<rect width="1024" height="1024" rx="228" fill="#64748b"/>'
@@ -261,7 +261,7 @@ def self_test():
         base = f"http://127.0.0.1:{srv.server_address[1]}"
         with urllib.request.urlopen(base + "/", timeout=10) as resp:
             assert resp.status == 200
-            assert "Compatibility Helper" in resp.read().decode("utf-8")
+            assert TITLE in resp.read().decode("utf-8")
         req = urllib.request.Request(
             base + "/api/check",
             data=json.dumps({"cpu": "Intel Core i7-10700K",

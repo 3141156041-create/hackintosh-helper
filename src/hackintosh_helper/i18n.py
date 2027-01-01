@@ -1048,6 +1048,36 @@ def td(text, lang=DEFAULT_LANG):
 
 translate_data = td
 
-__all__ = ["LANGS", "LANG_NAMES", "DEFAULT_LANG", "STRINGS", "TRANSLATIONS",
+# 应用名随语言切换：与 LANGS 同序。
+APP_NAMES = (
+    "黑苹果适配助手",
+    "Hackintosh Helper",
+    "Hackintosh支援",
+    "해킨토시 도우미",
+    "Asistente Hackintosh",
+    "Assistant Hackintosh",
+    "Hackintosh-Helfer",
+    "Assistente Hackintosh",
+    "Помощник Hackintosh",
+    "مساعد هاكنتوش",
+)
+
+
+def app_name(lang=None):
+    """按语言返回应用名；未知/空语言回退中文名，不抛错。"""
+    if lang:
+        key = str(lang).strip().lower().replace("_", "-")
+        for index, code in enumerate(LANGS):
+            if key == code.lower():
+                return APP_NAMES[index]
+        base = key.split("-")[0]
+        if base == "zh":
+            return APP_NAMES[0]
+        for index, code in enumerate(LANGS):
+            if base == code.lower().split("-")[0]:
+                return APP_NAMES[index]
+    return APP_NAMES[0]
+
+__all__ = ["APP_NAMES", "app_name", "LANGS", "LANG_NAMES", "DEFAULT_LANG", "STRINGS", "TRANSLATIONS",
            "DATA", "DATA_TRANSLATIONS", "normalize_lang", "detect_lang",
            "t", "td", "translate_data"]

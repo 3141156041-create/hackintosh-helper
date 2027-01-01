@@ -13,7 +13,7 @@ from pathlib import Path
 
 from .cli import main as _cli_main
 
-TITLE = 'hackintosh-helper · 黑苹果适配'
+TITLE = '黑苹果适配助手'
 SUBTITLE = '填 CPU/显卡/WiFi（留空则自动检测本机），生成适配报告与 EFI 配置建议到输出文件夹。'
 FIELDS = [{'key': 'cpu', 'label': 'CPU（可空自动检测）', 'hint': '如 i7-12700H'}, {'key': 'gpu', 'label': '显卡（可空）', 'hint': '如 UHD 770、RX 6600'}, {'key': 'wifi', 'label': 'WiFi 网卡（可空）'}, {'key': 'laptop', 'label': '是笔记本', 'kind': 'check'}, {'key': 'out', 'label': '报告输出文件夹', 'kind': 'path_dir', 'default': '~/hackintosh-report'}]
 ACTIONS = [('check', '🖥️ 生成适配报告', True), ('download', '恢复镜像下载计划', False), ('usb', 'U 盘制作计划', False)]  # (id, 按钮文字, 是否需确认)

@@ -4,7 +4,7 @@
 
 ![安装向导](screenshots/window-wizard.png)
 
-# hackintosh-helper · 中文一键黑苹果适配助手
+# 黑苹果适配助手
 
 
 **语言 / Languages:** [中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [العربية](README.ar.md)

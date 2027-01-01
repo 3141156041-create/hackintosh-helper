@@ -2,7 +2,7 @@
 
 ![Window](screenshots/window-check.png)
 
-# hackintosh-helper · One-step Hackintosh compatibility helper
+# Hackintosh Helper
 
 
 **语言 / Languages:** [中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
